@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart Calculator</title>
+
+    <!-- Connecting CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Smart Calculator</h1>
+
+        <!-- Form Starts -->
+        <form method="POST">
+
+            <!-- First Number -->
+            <input type="number"
+                   step="any"
+                   name="num1"
+                   placeholder="Enter First Number"
+                   required>
+
+            <!-- Second Number -->
+            <input type="number"
+                   step="any"
+                   name="num2"
+                   placeholder="Enter Second Number"
+                   required>
+
+            <!-- Operation Dropdown -->
+            <select name="operation">
+
+                <option value="add">Addition</option>
+
+                <option value="subtract">
+                    Subtraction
+                </option>
+
+                <option value="multiply">
+                    Multiplication
+                </option>
+
+                <option value="divide">
+                    Division
+                </option>
+
+            </select>
+
+            <!-- Submit Button -->
+            <button type="submit">
+
+                Calculate
+
+            </button>
+
+        </form>
+
+        <!-- Result -->
+        {% if result != "" %}
+            <h2>Result: {{ result }}</h2>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
